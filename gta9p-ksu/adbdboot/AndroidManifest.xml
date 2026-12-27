@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  adbdboot: enables wireless debugging at boot.
+
+  Why this exists: the `settings` CLI requires INTERACT_ACROSS_USERS
+  (signature level), so a normal app cannot use it. The Settings API only
+  needs WRITE_SECURE_SETTINGS, which can be granted to any app.
+
+  One-time step after installing:
+      adb shell pm grant com.gta9pksu.adbdboot android.permission.WRITE_SECURE_SETTINGS
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.gta9pksu.adbdboot">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <application
+        android:allowBackup="false"
+        android:label="adbdboot">
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,26 @@
+umh-root — build environment
+============================
+
+Binary : umh-root
+Size   : 2230760 bytes
+SHA-256: 6c952cfe794fa03af58f45aacb3a48e9fe95a5610b00332b947b12bc19bde320
+
+Source : timer.c + offsets.h (this directory)
+
+Compiler
+--------
+Android NDK r28c (28.2.13676358), clang, host Windows x86_64.
+
+  clang --target=aarch64-linux-android35 \
+        --sysroot=<NDK>/toolchains/llvm/prebuilt/windows-x86_64/sysroot \
+        -O2 -static -o umh-root timer.c -pthread
+
+Result is a statically linked ARM aarch64 Android 35 executable.
+
+Target
+------
+Samsung Galaxy Tab A9+ (SM-X210 / SM-X216B), firmware XXUDEZGF,
+kernel 6.1.172-android14-11-32532371-abX216BXXUDEZGF.
+
+The constants in offsets.h are derived from that build's vmlinux only;
+any other kernel build needs its own values.
